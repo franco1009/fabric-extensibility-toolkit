@@ -1,0 +1,36 @@
+{
+  "name": "DynaSyncCdc",
+  "version": "1.100",
+  "displayName": "DynaSyncCdcItem_DisplayName",
+  "displayNamePlural": "DynaSyncCdcItem_DisplayName_Plural",
+  "editor": {
+    "path": "/DynaSyncCdcItem-editor"
+  },
+  "icon": {
+    "name": "assets/images/DynaSyncCdcItem_Icon.png"
+  },
+  "activeIcon": {
+    "name": "assets/images/DynaSyncCdcItem_Icon.png"
+  },
+  "contextMenuItems": [],
+  "quickActionItems": [],
+  "supportedInMonitoringHub": true,
+  "supportedInDatahubL1": true,
+  "editorTab": {
+    "onDeactivate": "item.tab.onDeactivate",
+    "canDeactivate": "item.tab.canDeactivate",
+    "canDestroy": "item.tab.canDestroy",
+    "onDestroy": "item.tab.onDestroy",
+    "onDelete": "item.tab.onDelete"
+  },
+  "createItemDialogConfig": {
+    "onCreationFailure": {
+      "action": "item.onCreationFailure"
+    },
+    "onCreationSuccess": {
+      "action": "item.onCreationSuccess"
+    }
+  }
+}
+
+

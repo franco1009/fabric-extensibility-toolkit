@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Template only: use the Microsoft Fabric Workload sample/Extensibility Toolkit schema and replace placeholders. -->
+<WorkloadManifest>
+  <WorkloadName>DynaSync</WorkloadName>
+  <FrontendEndpoint>https://localhost:60006</FrontendEndpoint>
+  <ProductManifest>Product.json</ProductManifest>
+  <ItemManifests>
+    <ItemManifest>DynaSyncCdcItem.json</ItemManifest>
+  </ItemManifests>
+</WorkloadManifest>

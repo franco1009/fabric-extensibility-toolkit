@@ -1,0 +1,47 @@
+{
+  "name": "Product",
+  "version": "0.1.0",
+  "displayName": "DynaSync",
+  "fullDisplayName": "DynaSync CDC for Dataverse",
+  "description": "Custom Dataverse CDC ingestion into Fabric Lakehouse Bronze, Silver, and Gold.",
+  "favicon": "assets/images/dynasync.png",
+  "icon": { "name": "assets/images/dynasync.png" },
+  "homePage": {
+    "newSection": {
+      "customActions": [
+        {
+          "title": "New DynaSync CDC Sync",
+          "icon": { "name": "assets/images/dynasync.png" },
+          "onClick": { "action": "open.createDynaSyncCdc" }
+        }
+      ]
+    },
+    "recommendedItemTypes": ["DynaSyncCdcItem"]
+  },
+  "createExperience": {
+    "description": "Create a Dataverse to Fabric Lakehouse CDC sync.",
+    "cards": [
+      {
+        "title": "DynaSync CDC Sync",
+        "description": "Connect D365/Dataverse, select tables, and load Fabric Bronze tables.",
+        "icon": { "name": "assets/images/dynasync.png" },
+        "icon_small": { "name": "assets/images/dynasync.png" },
+        "availableIn": ["home", "create-hub", "workspace-plus-new", "workspace-plus-new-teams"],
+        "itemType": "DynaSyncCdcItem",
+        "onClick": { "action": "open.createDynaSyncCdc" }
+      }
+    ]
+  },
+  "productDetail": {
+    "publisher": "Inflection Edge",
+    "slogan": "Dataverse CDC ingestion for Fabric",
+    "description": "DynaSync reads Dataverse Change Tracking and loads Fabric Lakehouse tables without Synapse Link or customer ADLS setup.",
+    "supportLink": {
+      "documentation": { "url": "https://example.com/dynasync-docs" },
+      "help": { "url": "https://example.com/dynasync-help" },
+      "privacy": { "url": "https://example.com/privacy" },
+      "terms": { "url": "https://example.com/terms" }
+    }
+  },
+  "compatibleItemTypes": ["Lakehouse"]
+}

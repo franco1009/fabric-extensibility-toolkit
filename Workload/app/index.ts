@@ -53,18 +53,57 @@ console.log('****Runtime: Environment Variables****');
 console.log('process.env.WORKLOAD_NAME: ' + process.env.WORKLOAD_NAME);
 console.log('**************************************');
 
-console.log('🚀 Starting bootstrap process...');
-bootstrap({
-    initializeWorker: (params) => {
-        console.log('👷 Initializing worker with params:', params);
-        return import('./index.worker').then(({ initialize }) => {
-            return initialize(params);
-        });
-    },
-    initializeUI: (params) => {
-        console.log('🎨 Initializing UI with params:', params);
-        return import('./index.ui').then(({ initialize }) => {
-            return initialize(params);            
-        });
-    },
+function renderBootstrapError(errorMessage: string, stack?: string) {
+    const friendlyMessage = `This workload must be launched from the Fabric host or DevGateway. Direct browser access is not supported.`;
+    document.documentElement.innerHTML = `
+        <div style="font-family: Segoe UI, Arial, sans-serif; min-height: 100vh; display: flex; align-items: center; justify-content: center; background: #111; color: #fff; padding: 32px;">
+            <div style="max-width: 760px; width: 100%; background: #1c1c1c; border-radius: 16px; box-shadow: 0 24px 48px rgba(0,0,0,.35); padding: 32px;">
+                <h1 style="margin-top: 0; color: #f04848;">Fabric Workload Host Required</h1>
+                <p style="font-size: 16px; line-height: 1.6;">${friendlyMessage}</p>
+                <ol style="font-size: 15px; line-height: 1.7;">
+                    <li>Start the frontend dev server: <code>pwsh ./scripts/Run/StartDevServer.ps1</code></li>
+                    <li>Start the Fabric DevGateway: <code>pwsh ./scripts/Run/StartDevGateway.ps1</code></li>
+                    <li>Open the workload in Fabric: <code>https://app.fabric.microsoft.com/workloadhub/detail/${process.env.WORKLOAD_NAME}.Product?experience=fabric-developer</code></li>
+                    <li>Launch the <strong>DynaSync CDC Sync</strong> item editor from Fabric.</li>
+                </ol>
+                <p style="font-size: 14px; color: #aaa;">Error: ${errorMessage}</p>
+                ${stack ? `<pre style="background: #000; color: #f5f5f5; padding: 12px; border-radius: 8px; overflow-x: auto; font-size: 12px;">${stack}</pre>` : ''}
+            </div>
+        </div>
+    `;
+}
+
+window.addEventListener('error', (event) => {
+    const message = event.error?.message || event.message || 'Unknown runtime error';
+    console.error('Unhandled error captured:', event.error || event.message);
+    renderBootstrapError(message, event.error?.stack);
+    event.preventDefault();
 });
+
+window.addEventListener('unhandledrejection', (event) => {
+    const message = event.reason?.message || String(event.reason || 'Unhandled promise rejection');
+    console.error('Unhandled promise rejection captured:', event.reason);
+    renderBootstrapError(message, event.reason?.stack);
+    event.preventDefault();
+});
+
+console.log('🚀 Starting bootstrap process...');
+try {
+    bootstrap({
+        initializeWorker: (params) => {
+            console.log('👷 Initializing worker with params:', params);
+            return import('./index.worker').then(({ initialize }) => {
+                return initialize(params);
+            });
+        },
+        initializeUI: (params) => {
+            console.log('🎨 Initializing UI with params:', params);
+            return import('./index.ui').then(({ initialize }) => {
+                return initialize(params);
+            });
+        },
+    });
+} catch (error: any) {
+    console.error('❌ Workload bootstrap failed:', error);
+    renderBootstrapError(error?.message ?? String(error), error?.stack);
+}

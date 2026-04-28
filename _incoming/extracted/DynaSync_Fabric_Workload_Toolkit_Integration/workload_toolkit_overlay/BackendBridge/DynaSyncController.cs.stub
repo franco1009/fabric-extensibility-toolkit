@@ -1,0 +1,16 @@
+// PSEUDOCODE STUB for Microsoft Fabric workload sample backend.
+// Add a controller/action that forwards to the FastAPI CDC engine.
+
+using System.Net.Http.Json;
+
+public class DynaSyncProxy
+{
+    private readonly HttpClient _http = new HttpClient { BaseAddress = new Uri("http://127.0.0.1:8000") };
+
+    public async Task<object?> StartSyncAsync(object payload)
+    {
+        var response = await _http.PostAsJsonAsync("/api/v1/sync-jobs", payload);
+        response.EnsureSuccessStatusCode();
+        return await response.Content.ReadFromJsonAsync<object>();
+    }
+}

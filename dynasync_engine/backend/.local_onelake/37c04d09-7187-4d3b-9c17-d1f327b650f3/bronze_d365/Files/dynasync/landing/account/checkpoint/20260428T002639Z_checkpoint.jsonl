@@ -1,0 +1,1 @@
+{"table": "account", "delta_link": "https://org3cb55d36.crm.dynamics.com/api/data/v9.2/accounts?$select=accountid,name,telephone1,address1_city,modifiedon,createdon&$deltatoken=7787574%2104%2f28%2f2026%2000%3a26%3a23", "saved_at": "2026-04-28T00:26:39.627286+00:00"}

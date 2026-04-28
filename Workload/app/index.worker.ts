@@ -76,7 +76,7 @@ export async function initialize(params: InitParams) {
                         displayName: t('Item_About_Label'),
                         workloadSettingLocation: {
                             workloadName: sampleWorkloadName,
-                            route: `/${itemTypeName}Item-about/${createdItem.objectId}`,
+                            route: `/${itemTypeName}Item-editor/${createdItem.objectId}`,
                         }
                     },
                     //Route to custom settings page
@@ -88,7 +88,7 @@ export async function initialize(params: InitParams) {
                         },
                         workloadSettingLocation: {
                             workloadName: sampleWorkloadName,
-                            route: `/${itemTypeName}Item-settings/${createdItem.objectId}`,
+                            route: `/${itemTypeName}Item-editor/${createdItem.objectId}`,
                         }
                     }
                 ];
@@ -135,3 +135,4 @@ export async function initialize(params: InitParams) {
         }
     });
 }
+

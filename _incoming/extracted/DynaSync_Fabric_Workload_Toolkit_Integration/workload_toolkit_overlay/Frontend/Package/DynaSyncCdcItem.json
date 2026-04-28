@@ -1,0 +1,8 @@
+{
+  "name": "DynaSyncCdcItem",
+  "displayName": "DynaSync CDC Sync",
+  "description": "Dataverse Change Tracking to Fabric Lakehouse Bronze sync configuration.",
+  "editor": { "action": "open.DynaSyncEditor" },
+  "icon": { "name": "assets/images/dynasync.png" },
+  "supportedIn": "workspace"
+}

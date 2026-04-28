@@ -11,11 +11,15 @@ process.env.DEV_AAD_CONFIG_FE_APPID = process.env.FRONTEND_APPID;
 process.env.DEV_AAD_CONFIG_BE_APPID = process.env.BACKEND_APPID;
 process.env.DEV_AAD_CONFIG_BE_AUDIENCE= ""
 
+const DEV_SERVER_HOST = process.env.DEV_SERVER_HOST || '0.0.0.0';
+const DEV_SERVER_PORT = parseInt(process.env.DEV_SERVER_PORT || process.env.PORT || '60006', 10);
 
 console.log('********************   Development Configuration   *******************');
 console.log('process.env.DEV_AAD_CONFIG_FE_APPID: ' + process.env.DEV_AAD_CONFIG_FE_APPID);
 console.log('process.env.DEV_AAD_CONFIG_BE_APPID: ' + process.env.DEV_AAD_CONFIG_BE_APPID);
 console.log('process.env.DEV_AAD_CONFIG_BE_AUDIENCE: ' + process.env.DEV_AAD_CONFIG_BE_AUDIENCE);
+console.log('DEV_SERVER_HOST: ' + DEV_SERVER_HOST);
+console.log('DEV_SERVER_PORT: ' + DEV_SERVER_PORT);
 console.log('*********************************************************************');
 
 
@@ -35,8 +39,8 @@ module.exports = merge(baseConfig, {
         }),
     ],
     devServer: {
-        port: 60006,
-        host: '127.0.0.1',
+        port: DEV_SERVER_PORT,
+        host: DEV_SERVER_HOST,
         open: false,
         historyApiFallback: true,
         headers: {
@@ -46,7 +50,7 @@ module.exports = merge(baseConfig, {
         },
         setupMiddlewares: function (middlewares, devServer) {
             console.log('*********************************************************************');
-            console.log('****             DevServer is listening on port 60006            ****');
+            console.log(`****             DevServer is listening on ${DEV_SERVER_HOST}:${DEV_SERVER_PORT}            ****`);
             console.log('*********************************************************************');
 
             // Memory monitoring setup
